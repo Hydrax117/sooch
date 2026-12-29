@@ -1,3 +1,8 @@
+// Load .env before any module is imported — ensures process.env is populated
+// before ConfigModule, ObserveModule and TypeOrmModule read from it.
+import { config } from 'dotenv';
+config();
+
 import { NestFactory } from '@nestjs/core';
 import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';

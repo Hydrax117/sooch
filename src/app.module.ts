@@ -34,11 +34,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
-        host: config.get<string>('DB_HOST', 'localhost'),
-        port: config.get<number>('DB_PORT', 5432),
-        username: config.get<string>('DB_USER', 'sooch'),
-        password: config.get<string>('DB_PASSWORD', 'sooch'),
-        database: config.get<string>('DB_NAME', 'sooch'),
+        url: config.getOrThrow<string>('DATABASE_URL'),
+        ssl: { rejectUnauthorized: false },
         autoLoadEntities: true,
         // Never use synchronize: true in production — use migrations.
         synchronize: config.get<string>('NODE_ENV') !== 'production',

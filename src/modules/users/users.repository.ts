@@ -60,8 +60,8 @@ export class UsersRepository {
   async findCredentials(email: string): Promise<UserCredentials | null> {
     const user = await this.repo
       .createQueryBuilder('u')
-      .addSelect('u.password_hash')
-      .where('u.email = :email AND u.is_active = true', {
+      .addSelect('u.passwordHash') // property name, not column name
+      .where('u.email = :email AND u.isActive = true', {
         email: normalizeEmail(email),
       })
       .getOne();

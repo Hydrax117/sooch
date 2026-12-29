@@ -21,7 +21,7 @@ export class User {
 
   /** Null for OAuth-only accounts. Never returned outside UsersRepository. */
   @ApiHideProperty()
-  @Column({ name: 'password_hash', nullable: true, select: false })
+  @Column({ name: 'password_hash', type: 'varchar', nullable: true, select: false })
   passwordHash: string | null;
 
   @ApiProperty({ example: 'Ada Lovelace' })
@@ -29,7 +29,7 @@ export class User {
   displayName: string;
 
   @ApiProperty({ example: 'https://cdn.sooch.app/avatars/ada.jpg', nullable: true })
-  @Column({ name: 'avatar_url', nullable: true, length: 500 })
+  @Column({ name: 'avatar_url', type: 'varchar', nullable: true, length: 500 })
   avatarUrl: string | null;
 
   @ApiProperty({ enum: ['user', 'creator', 'admin'] satisfies UserRole[], example: 'user' })
