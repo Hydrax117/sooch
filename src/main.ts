@@ -26,8 +26,9 @@ async function bootstrap() {
     credentials: true,
   });
 
-  // OpenAPI / Swagger — dev and staging only; not exposed in production.
-  if (process.env.NODE_ENV !== 'production') {
+  // OpenAPI / Swagger — disabled in production by default.
+  // Set SWAGGER_ENABLED=true in the environment to enable it.
+  if (process.env.NODE_ENV !== 'production' || process.env.SWAGGER_ENABLED === 'true') {
     const config = new DocumentBuilder()
       .setTitle('Sooch API')
       .setDescription(
